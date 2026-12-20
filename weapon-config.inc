@@ -5302,7 +5302,7 @@ static UpdateHealthBar(playerid, bool:force = false, bool:forcesync = false)
 	}
 
 	#if WC_HEALTHBAR_USE_CALLBACK == 1
-		CallLocalFunction("OnUpdateHealthBar", "i", playerid);
+		CallLocalFunction("OnHealthBarUpdate", "i", playerid);
 	#endif
 }
 
