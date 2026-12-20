@@ -216,6 +216,13 @@ static stock _WC_IncludeStates() <_ALS : _ALS_go> {}
 	#endif
 #endif
 
+
+#if !defined WC_HEALTHBAR_USE_CALLBACK
+	#define WC_HEALTHBAR_USE_CALLBACK (0)
+#endif
+
+
+
 // Given in OnInvalidWeaponDamage
 enum {
 	WC_NO_ERROR,
@@ -5279,6 +5286,10 @@ static UpdateHealthBar(playerid, bool:force = false, bool:forcesync = false)
 
 		SetPlayerArmour(playerid, float(armour));
 	}
+
+	#if WC_HEALTHBAR_USE_CALLBACK == 1
+		CallLocalFunction("OnHealthBarUpdate", "i", playerid);
+	#endif
 }
 
 static SetHealthBarVisible(playerid, bool:toggle)
