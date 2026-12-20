@@ -218,7 +218,7 @@ static stock _WC_IncludeStates() <_ALS : _ALS_go> {}
 
 
 #if !defined WC_HEALTHBAR_USE_CALLBACK
-	#define WC_HEALTHBAR_USE_CALLBACK (1)
+	#define WC_HEALTHBAR_USE_CALLBACK (0)
 #endif
 
 
